@@ -9,7 +9,7 @@
 |-
 |}
 
-==REDIRECTION==
+==Redirection==
 *Redirect output of a command to a file (NOT to another command)
 {| 
 !command
@@ -35,7 +35,7 @@
 *A common idiom is <pre>ls somemissingfile > somefile 2> /dev/null</pre> which writes the output of the command to somefile, but silences any errors
 
 
-==CHAINING COMMANDS (pipe'ing)==
+==Chaining commands (pipe'ing)==
 
 ==History==
 *To see the most recent commands that you've entered, type history, e.g.
@@ -64,21 +64,22 @@ alias lsl='ls -ltrh' #list files in long format, sorted by reverse modify time, 
 alias hal='ssh hal.biosci.arizona.edu' #ssh to a machine
 
 
-==SCRIPTS==
+==Scripts==
 *Consider a script any text file that you can directly execute from the command line.  The first line of the file can be used to indicate which program will interpret the script. e.e, for a bash script
  #!/bin/bash
 To make a script executable (i.e., able to be run from the command line with ./filename)
  chmod +x filename
 
 ==Some good practices (according to me)==
-*make variables all capital, or use some other consistent convention
-*if a filename or path appears multiple times in a script, define it as a variable
-*unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
+*Make variable names all capital, or use some other consistent convention
+*If a filename or path appears multiple times in a script, define it as a variable
+*Unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
 
-==VARIABLES==
-*Variables are critical to scripting.  Nice to make names all caps, but not necessary. 
-*Assignment: 
- ONE=bar         #no spaces!
+==Variables==
+*Variables are critical to scripting.  Bash has no notion of different "types" of variables, i.e. integers, strings, etc.  Everything is a string! 
+*Assignment and reference: 
+ ONE=bar         #no spaces in assignment!
+ echo $ONE       #refer to a variable with $
  TWO=foo$ONE     #make new variables from old
  THREE="$ONE"foo #sometimes need to quote, otherwise shell thinks variable is $ONEfoo
 
@@ -91,21 +92,27 @@ To make a script executable (i.e., able to be run from the command line with ./f
 *Simple string manipulations are handy:
  ALNPATH=datafiles/alignment.nex
  TREE=${ALNPATH%.nex}.tre           #use % to strip a substring off the end of a variable
- ALNFILE=${ALNPATH#*/}              #use # to strip a substring off the start of a variable, handy for pulling  filename out of full path 
- TREE=${ALNFILE/nex/tre}            #substitute one substring for another, handy for changing file extensions
+ ALNFILE=${ALNPATH#*/}              #use # to strip a substring off the start of a variable, 
+                                     handy for pulling a filename out of full path 
+ TREE=${ALNFILE/nex/tre}            #substitute one substring for another, handy for changing 
+                                     file extensions
 
-
-#LOOPING:
-Critical for automating anything
-
-for V in something
-do
-something
-done
-
-((V=0;V<10;V++))
-1 5 8 10
-columnData/*.dat
+==Looping==
+*Critical for automating anything.  Basic usage is:
+ for BLAH in one two three
+ do
+     echo $BLAH
+ done
+where '''for''', '''in''', '''do''' and '''done''' are all required.  Here the variable BLAH will take the string values one, two and three over successive loops.
+*For looping over numbers, this C-like format also works 
+ for ((BLAH=0;BLAH<10;BLAH++))
+ do
+     echo $BLAH
+ done
+*Shell globbing also works
+ for BLAH in data/*.nex
+     echo $BLAH
+ done
 
 for FILE in *.nex
 do
