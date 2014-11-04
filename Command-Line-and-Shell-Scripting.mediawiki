@@ -67,13 +67,13 @@ alias hal='ssh hal.biosci.arizona.edu' #ssh to a machine
 ==SCRIPTS==
 *Consider a script any text file that you can directly execute from the command line.  The first line of the file can be used to indicate which program will interpret the script:
  #!/bin/bash
-To make a script executable
-chmod +x
+To make a script executable (i.e., able to be run from the command line with ./filename)
+ chmod +x filename
 
-#Some good practices (according to me)
--make variables all capital, or use some other consistent convention
--if a filename or path appears multiple times in a script, define it as a variable
--unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
+==Some good practices (according to me)==
+*make variables all capital, or use some other consistent convention
+*if a filename or path appears multiple times in a script, define it as a variable
+*unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
 -
 
 #VARIABLES (nice to make all caps, but not necessary):
