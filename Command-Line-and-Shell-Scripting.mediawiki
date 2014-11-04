@@ -1,0 +1,123 @@
+
+==Misc things that you really need to know:==
+"cd -" go back to last directory
+
+==REDIRECTION==
+
+{| class="wikitable" border="1" style="text-align:center"
+!command
+!notes
+|-
+|<pre>date > somefile</pre>
+|file is created if necessary
+|-
+|}
+
+ date > somefile              #file is created if necessary
+ pwd >> somefile #double >> concatenates to file
+ echo "Hi there" >> somefile #use echo to redirect arbitrary text or variables
+ echo $VAR > somefile #
+
+There are two output streams stdout (most usual output) and stderr (mostly error messages)
+default is to redirect stdout, use 2> redirects stderr
+ls somemissingfile 2> /dev/null #silence any errors
+
+
+==CHAINING COMMANDS (pipe'ing)==
+
+#history
+! followed by number or leading substring
+
+#.bashrc/.profile
+set things like PATH variable
+aliases:
+alias exp='cd ~/Desktop/GarliDEV/experiments/finalOryzaDataset/'
+
+alias lsl='ls -ltrh' #list files in long format, sorted by reverse modify time, with human readable file sizes
+alias hal='ssh hal.biosci.arizona.edu' #ssh to a machine
+
+
+#SCRIPTS
+To make a script executable
+#!/bin/bash
+chmod +x
+
+#Some good practices (according to me)
+-make variables all capital, or use some other consistent convention
+-if a filename or path appears multiple times in a script, define it as a variable
+-unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
+-
+
+#VARIABLES (nice to make all caps, but not necessary):
+ONE=bar #no spaces!
+TWO=foo$ONE #make new variables from old
+THREE="$ONE"foo #sometimes need to quote, otherwise shell thinks variable is ONEfoo
+
+VAR=`date` #back tics around a command capture the output
+VAR=$(date) #this does the same
+VAR=`wc -l somefile` #number of lines in somefile
+VAR=`ls somedir/*.dat | wc -l` #number of files in somedir matching *.dat
+
+#STRING MANIPULATION
+ALNPATH=datafiles/alignment.nex
+TREE=${ALNPATH%.nex}.tre #use % to strip a substring off the end of a variable
+ALNFILE=${ALNPATH#*/} #use # to strip a substring off the start of a variable, handy for pulling filename out of full path
+TREE=${ALNFILE/nex/tre} #substitute one substring for another, handy for changing file extensions
+
+
+#LOOPING:
+Critical for automating anything
+
+for V in something
+do
+something
+done
+
+((V=0;V<10;V++))
+1 5 8 10
+columnData/*.dat
+
+for FILE in *.nex
+do
+mv $FILE ${FILE/nex/phy}
+done
+
+redirect whole loop
+
+#CONDITIONAL EXPRESSIONS (if's. NOTE: many alternate ways to do tests!)
+if [ CONDITION ];then #MUST have spaces around brackets!
+something
+elif [ OTHER CONDITION ];then
+something else
+else
+something else
+fi
+
+Some handy conditions:
+if [ -f somefile ] # if a file exists
+if [ -d "$SOMEDIR" ] #if directory exists. Variables can be used in conditions, but quote them!
+if [ "$N" -eq "1" ] #If variable equal some number.  Can also use -lt and -gt for less than and greater than.  Only use with numbers!
+
+
+
+HERE docs
+
+MISC IDIOMS
+||
+
+grep
+grep -o #only print the portions of lines that match the regex
+grep -v #print lines that don't match regex
+grep -i #case insensitive
+grep -A4 #print the four lines following each line that matches, -B does same thing with lines before
+
+
+MISC COMMANDS
+date
+awk '{print $2, $4}' filename #print columns 2 and 4 only
+paste #stick together rows in two files, great for tabular data
+sort #sort lines alphanumerically (note, 2 > 10)
+sort --key=2 -n #sort lines by the second column of tabular data, numerically (i.e., 2 < 10)
+diff
+uniq
+head/tail
