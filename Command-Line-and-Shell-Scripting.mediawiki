@@ -110,30 +110,35 @@ where '''for''', '''in''', '''do''' and '''done''' are all required.  Here the v
      echo $BLAH
  done
 *Shell globbing also works
- for BLAH in data/*.nex
+ for BLAH in data/*.dat
      echo $BLAH
  done
+*Here's an example renaming files
+ for FILE in *.nex
+ do
+     mv $FILE ${FILE/nex/phy}
+ done
+*A very handy fact is that you can redirect the output of a whole loop:
+ for ((BLAH=0;BLAH<10;BLAH++))
+ do
+      echo "The number is $BLAH"
+ done > my_numbers
 
-for FILE in *.nex
-do
-mv $FILE ${FILE/nex/phy}
-done
+==Conditional expressions (if's)
+*There are many alternate ways to do tests!  I use bracketed tests:
+ if [ CONDITION ];then #MUST have spaces around brackets!
+     something
+ elif [ OTHER CONDITION ];then
+      something else
+ else
+      something else
+ fi  #yes, the condition closes with '''fi'''
 
-redirect whole loop
-
-#CONDITIONAL EXPRESSIONS (if's. NOTE: many alternate ways to do tests!)
-if [ CONDITION ];then #MUST have spaces around brackets!
-something
-elif [ OTHER CONDITION ];then
-something else
-else
-something else
-fi
-
-Some handy conditions:
-if [ -f somefile ] # if a file exists
-if [ -d "$SOMEDIR" ] #if directory exists. Variables can be used in conditions, but quote them!
-if [ "$N" -eq "1" ] #If variable equal some number.  Can also use -lt and -gt for less than and greater than.  Only use with numbers!
+*Some handy conditions:
+ if [ -f somefile ] # if a file exists
+ if [ -d "$SOMEDIR" ] #if directory exists. Variables can be used in conditions, but quote them!
+ if [ "$N" -eq "1" ] #If variable equal some number.  Can also use -lt and -gt for less than 
+                      and greater than.  Only use with numbers!
 
 
 
