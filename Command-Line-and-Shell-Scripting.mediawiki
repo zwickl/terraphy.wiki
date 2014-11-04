@@ -107,7 +107,7 @@ where '''for''', '''in''', '''do''' and '''done''' are all required.  Here the v
       echo "The number is $BLAH"
  done > my_numbers
 
-==Conditional expressions (if's)
+==Conditional expressions (if's)==
 *There are many alternate ways to do tests!  I use bracketed tests:
  if [ CONDITION ];then #MUST have spaces around brackets!
      something
