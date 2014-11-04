@@ -38,11 +38,24 @@
 ==CHAINING COMMANDS (pipe'ing)==
 
 ==History==
-To see the most recent commands that you've entered, type
- history
-! followed by number or leading substring
+*To see the most recent commands that you've entered, type history, e.g.
+ ~/scripting/ $ history | tail
+  659  ssh $HAL
+  660  history
+  661  ls ~/Desktop/code/phyutility
+  662  history
+  663  cd ~/
+  664  ls
+  665  mkdir scripting
+  666  cd scripting/
+  667  ls
+  668  history | tail
+*To re-execute commands you can then use an exclamation point and specify the command #
+ !661
+or the start of the command name
+ !ssh
 
-#.bashrc/.profile
+==.bashrc/.profile==
 set things like PATH variable
 aliases:
 alias exp='cd ~/Desktop/GarliDEV/experiments/finalOryzaDataset/'
@@ -51,9 +64,10 @@ alias lsl='ls -ltrh' #list files in long format, sorted by reverse modify time, 
 alias hal='ssh hal.biosci.arizona.edu' #ssh to a machine
 
 
-#SCRIPTS
+==SCRIPTS==
+*Consider a script any text file that you can directly execute from the command line.  The first line of the file can be used to indicate which program will interpret the script:
+ #!/bin/bash
 To make a script executable
-#!/bin/bash
 chmod +x
 
 #Some good practices (according to me)
