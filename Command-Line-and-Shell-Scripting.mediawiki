@@ -76,33 +76,23 @@ To make a script executable (i.e., able to be run from the command line with ./f
 *unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
 
 ==VARIABLES==
-*Nice to make all caps, but not necessary
-{|
-!command
-!notes
-|-
-|<pre> ONE=bar </pre> 
-| no spaces!
-|-
-|<pre> TWO=foo$ONE </pre> 
-| make new variables from old
-|-
-|<pre> THREE="$ONE"foo </pre> 
-| sometimes need to quote, otherwise shell thinks variable is $ONEfoo
-|}
- TWO=foo$ONE #make new variables from old
+*Variables are critical to scripting.  Nice to make names all caps, but not necessary. 
+*Assignment: 
+ ONE=bar         #no spaces!
+ TWO=foo$ONE     #make new variables from old
  THREE="$ONE"foo #sometimes need to quote, otherwise shell thinks variable is $ONEfoo
+
 *You will often want to get the results of a command into a variable
- VAR=`date` #back tics around a command capture the output
- VAR=$(date) #this does the same
- VAR=`wc -l somefile` #number of lines in somefile
+ VAR=`date`                     #back tics around a command capture the output
+ VAR=$(date)                    #this does the same
+ VAR=`wc -l somefile`           #number of lines in somefile
  VAR=`ls somedir/*.dat | wc -l` #number of files in somedir matching *.dat
 
-#STRING MANIPULATION
-ALNPATH=datafiles/alignment.nex
-TREE=${ALNPATH%.nex}.tre #use % to strip a substring off the end of a variable
-ALNFILE=${ALNPATH#*/} #use # to strip a substring off the start of a variable, handy for pulling filename out of full path
-TREE=${ALNFILE/nex/tre} #substitute one substring for another, handy for changing file extensions
+*Simple string manipulations are handy:
+ ALNPATH=datafiles/alignment.nex
+ TREE=${ALNPATH%.nex}.tre           #use % to strip a substring off the end of a variable
+ ALNFILE=${ALNPATH#*/}              #use # to strip a substring off the start of a variable, handy for pulling  filename out of full path 
+ TREE=${ALNFILE/nex/tre}            #substitute one substring for another, handy for changing file extensions
 
 
 #LOOPING:
