@@ -1,31 +1,45 @@
+==Misc handy things==
 
-==Misc things that you really need to know:==
-"cd -" go back to last directory
+{|
+!command
+!notes
+|-
+|<pre>cd -</pre>
+|cd back to previous directory
+|-
+|}
 
 ==REDIRECTION==
-
-{| class="wikitable" border="1" style="text-align:center"
+*Redirect output of a command to a file (NOT to another command)
+{| 
 !command
 !notes
 |-
 |<pre>date > somefile</pre>
 |file is created if necessary
 |-
+|<pre> pwd >> somefile</pre>
+|double >> concatenates to file
+|-
+|<pre> echo "Hi there" >> somefile </pre>
+|use '''echo''' to write arbitrary text to file
+|-
+|<pre>echo $VAR > somefile </pre>
+|also use '''echo''' to write variables file
+|-
 |}
 
- date > somefile              #file is created if necessary
- pwd >> somefile #double >> concatenates to file
- echo "Hi there" >> somefile #use echo to redirect arbitrary text or variables
- echo $VAR > somefile #
-
-There are two output streams stdout (most usual output) and stderr (mostly error messages)
-default is to redirect stdout, use 2> redirects stderr
-ls somemissingfile 2> /dev/null #silence any errors
+*There are two output "streams" that commands can direct output to: stdout (most usual output) and stderr (mostly error messages)
+*by default using '''>''' redirects stdout
+*use 2> redirects stderr
+*A common idiom is <pre>ls somemissingfile > somefile 2> /dev/null</pre> which writes the output of the command to somefile, but silences any errors
 
 
 ==CHAINING COMMANDS (pipe'ing)==
 
-#history
+==History==
+To see the most recent commands that you've entered, type
+ history
 ! followed by number or leading substring
 
 #.bashrc/.profile
