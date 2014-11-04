@@ -65,7 +65,7 @@ alias hal='ssh hal.biosci.arizona.edu' #ssh to a machine
 
 
 ==SCRIPTS==
-*Consider a script any text file that you can directly execute from the command line.  The first line of the file can be used to indicate which program will interpret the script:
+*Consider a script any text file that you can directly execute from the command line.  The first line of the file can be used to indicate which program will interpret the script. e.e, for a bash script
  #!/bin/bash
 To make a script executable (i.e., able to be run from the command line with ./filename)
  chmod +x filename
@@ -74,17 +74,29 @@ To make a script executable (i.e., able to be run from the command line with ./f
 *make variables all capital, or use some other consistent convention
 *if a filename or path appears multiple times in a script, define it as a variable
 *unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
--
 
-#VARIABLES (nice to make all caps, but not necessary):
-ONE=bar #no spaces!
-TWO=foo$ONE #make new variables from old
-THREE="$ONE"foo #sometimes need to quote, otherwise shell thinks variable is ONEfoo
-
-VAR=`date` #back tics around a command capture the output
-VAR=$(date) #this does the same
-VAR=`wc -l somefile` #number of lines in somefile
-VAR=`ls somedir/*.dat | wc -l` #number of files in somedir matching *.dat
+==VARIABLES==
+*Nice to make all caps, but not necessary
+{|
+!command
+!notes
+|-
+|<pre> ONE=bar </pre> 
+| no spaces!
+|-
+|<pre> TWO=foo$ONE </pre> 
+| make new variables from old
+|-
+|<pre> THREE="$ONE"foo </pre> 
+| sometimes need to quote, otherwise shell thinks variable is $ONEfoo
+|}
+ TWO=foo$ONE #make new variables from old
+ THREE="$ONE"foo #sometimes need to quote, otherwise shell thinks variable is $ONEfoo
+*You will often want to get the results of a command into a variable
+ VAR=`date` #back tics around a command capture the output
+ VAR=$(date) #this does the same
+ VAR=`wc -l somefile` #number of lines in somefile
+ VAR=`ls somedir/*.dat | wc -l` #number of files in somedir matching *.dat
 
 #STRING MANIPULATION
 ALNPATH=datafiles/alignment.nex
