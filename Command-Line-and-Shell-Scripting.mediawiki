@@ -126,12 +126,22 @@ where '''for''', '''in''', '''do''' and '''done''' are all required.  Here the v
                       Only use with numbers!
 
 ==Here documents==
-*Here documents or heredocs are a strangely named form of redirection, like pipe'ing.  They can be very handy in some cases.  Basic format is: 
- command << BLAH
-    Hi there, I'm a here document.
-    Whatever I want to pass to command I can type here.
+*Here documents or heredocs are a strangely named form of redirection, like pipe'ing.  They can be very handy in some cases.  Basic format is:
+ program << BLAH
+  Hi there, I'm a here document.
+  Whatever text I want to pass to program I can type here.
+  BUT, I MUST end with an unindented word that matches 
+  the word on the first line
  BLAH
- 
+*The handiness comes from being able to use variables, i.e.
+ for NUM in 1 2 3 4
+ do
+   paup -n << BLAH
+    exec alignment$NUM.nex;
+    showdist;
+ BLAH
+
+
 ==Misc useful commands==
 
 
