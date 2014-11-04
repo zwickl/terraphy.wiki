@@ -126,20 +126,23 @@ where '''for''', '''in''', '''do''' and '''done''' are all required.  Here the v
                       Only use with numbers!
 
 ==Here documents==
-*Here documents or heredocs are a strangely named form of redirection, like pipe'ing.  They can be very handy in some cases.  Basic format is:
+*Here documents or '''heredocs''' are a strangely named form of redirection, like pipe'ing.  They can be very handy in some cases.  Basic format is:
  program << BLAH
   Hi there, I'm a here document.
   Whatever text I want to pass to program I can type here.
-  BUT, I MUST end with an unindented word that matches 
+  BUT, I MUST end with an UNINDENTED word that matches 
   the word on the first line
  BLAH
 *The handiness comes from being able to use variables, i.e.
- for NUM in 1 2 3 4
+ for ((NUM=1;NUM<1000;NUM++))
  do
    paup -n << BLAH
     exec alignment$NUM.nex;
-    showdist;
+    savedist file=$NUM.dist;
  BLAH
+ done
+*Something like this will avoid having to create a ton of paup input files, one for each alignment that you want to calculate pairwise distances for (or have to append paup blocks to the alignment files).
+*Various programs can be passed commands directly like this, including R and paup.
 
 
 ==Misc useful commands==
