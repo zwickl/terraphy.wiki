@@ -186,5 +186,3 @@ where '''for''', '''in''', '''do''' and '''done''' are all required.  Here the v
 *If a filename or path appears multiple times in a script, define it as a variable
 *Use consistent indentation 
 *Unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
-
-MISC COMMANDS
