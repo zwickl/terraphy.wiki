@@ -191,6 +191,13 @@ where '''for''', '''in''', '''do''' and '''done''' are all required.  Here the v
   here is text that will appear in file
   there can be as much as we want
  CAT
+*An unrelated but handy use of heredocs is to do multiline script comments
+ <<TEMP
+ stuff I 
+ want to
+ temporarily
+ comment out
+ TEMP
 ==Some good scripting practices (according to me)==
 *Make variable names all capital, or use some other consistent convention
 *If a filename or path appears multiple times in a script, define it as a variable
