@@ -39,7 +39,9 @@
  sort filename | uniq
 *perl command line regex substitution - super handy
  perl -p -i -e 's/pattern/replacement/g' file #string substitution in a file
-
+ grep pattern file | perl -p -i -e 's/pattern/replacement/g' #string substitution in piped strings
+*sed can do about the same thing as the piped perl substitution
+ grep pattern file | sed 's/pattern/replacement/g'
 
 ==Variables==
 *Variables are critical to scripting.  Bash has no notion of different "types" of variables, i.e. integers, strings, etc.  Everything is a string! 
