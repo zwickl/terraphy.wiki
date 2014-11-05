@@ -180,7 +180,11 @@ where '''for''', '''in''', '''do''' and '''done''' are all required.  Here the v
  done
 *Something like this will avoid having to create a ton of paup input files, one for each alignment that you want to calculate pairwise distances for (or have to append paup blocks to the alignment files).
 *Various programs can be passed commands directly like this, including R and paup.
-
+*To output a bunch of text to some file without doing lots of echos, do this
+  cat > file <<CAT
+  here is text that will appear in file
+  there can be as much as we want
+ CAT
 ==Some good scripting practices (according to me)==
 *Make variable names all capital, or use some other consistent convention
 *If a filename or path appears multiple times in a script, define it as a variable
