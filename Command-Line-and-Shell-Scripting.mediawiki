@@ -1,6 +1,37 @@
 ==Misc handy things==
  cd - #cd back to previous directory
+ wc -l #number of lines in file
+ 
+*grep is a main workhorse of scripting
+ grep regexpattern file(s)
+ command | grep regexpattern
+*Many useful grep usages
+ grep -o #only print the portions of lines that match the regex
+ grep -v #reverse match, i.e. print lines that don't match regex
+ grep -i #case insensitive
+ grep -A4 #print the four lines following each line that matches, -B does same thing with lines before
 
+==Variables==
+*Variables are critical to scripting.  Bash has no notion of different "types" of variables, i.e. integers, strings, etc.  Everything is a string! 
+*Assignment and reference: 
+ ONE=bar         #no spaces in assignment!
+ echo $ONE       #refer to a variable with $
+ TWO=foo$ONE     #make new variables from old
+ THREE="$ONE"foo #sometimes need to quote, otherwise shell thinks variable is $ONEfoo
+
+*You will often want to get the results of a command into a variable
+ VAR=`date`                     #back tics around a command capture the output
+ VAR=$(date)                    #this does the same
+ VAR=`wc -l somefile`           #number of lines in somefile
+ VAR=`ls somedir/*.dat | wc -l` #number of files in somedir matching *.dat
+
+*Simple string manipulations are handy:
+ ALNPATH=datafiles/alignment.nex
+ TREE=${ALNPATH%.nex}.tre           #use % to strip a substring off the end of a variable
+ ALNFILE=${ALNPATH#*/}              #use # to strip a substring off the start of a variable, 
+                                     handy for pulling a filename out of full path 
+ TREE=${ALNFILE/nex/tre}            #substitute one substring for another, handy for changing 
+                                     file extensions
 
 ==Redirection==
 *Redirect output of a command to a file (NOT to another command)
@@ -11,8 +42,8 @@
 
 *There are two output "streams" that commands can direct output to: stdout (most usual output) and stderr (mostly error messages)
 *by default using '''>''' redirects stdout
-*use 2> redirects stderr
-*A common idiom is <pre>ls somemissingfile > somefile 2> /dev/null</pre> which writes the output of the command to somefile, but silences any errors
+*using 2> redirects stderr
+*A common idiom is <pre>ls somemissingfile > somefile 2> /dev/null</pre> which writes the output of the command to somefile, but silences any possible errors
 
 ==Chaining commands (pipe'ing)==
 *It is extremely useful to direct the output of one file into another, rather than using files or variables as intermediaries, e.g. one liners like:
@@ -57,27 +88,7 @@ or the start of the command name
 To make a script executable (i.e., able to be run from the command line with ./filename)
  chmod +x filename
 
-==Variables==
-*Variables are critical to scripting.  Bash has no notion of different "types" of variables, i.e. integers, strings, etc.  Everything is a string! 
-*Assignment and reference: 
- ONE=bar         #no spaces in assignment!
- echo $ONE       #refer to a variable with $
- TWO=foo$ONE     #make new variables from old
- THREE="$ONE"foo #sometimes need to quote, otherwise shell thinks variable is $ONEfoo
 
-*You will often want to get the results of a command into a variable
- VAR=`date`                     #back tics around a command capture the output
- VAR=$(date)                    #this does the same
- VAR=`wc -l somefile`           #number of lines in somefile
- VAR=`ls somedir/*.dat | wc -l` #number of files in somedir matching *.dat
-
-*Simple string manipulations are handy:
- ALNPATH=datafiles/alignment.nex
- TREE=${ALNPATH%.nex}.tre           #use % to strip a substring off the end of a variable
- ALNFILE=${ALNPATH#*/}              #use # to strip a substring off the start of a variable, 
-                                     handy for pulling a filename out of full path 
- TREE=${ALNFILE/nex/tre}            #substitute one substring for another, handy for changing 
-                                     file extensions
 
 ==Looping==
 *Critical for automating anything.  Basic usage is:
@@ -148,16 +159,6 @@ where '''for''', '''in''', '''do''' and '''done''' are all required.  Here the v
 *If a filename or path appears multiple times in a script, define it as a variable
 *Use consistent indentation 
 *Unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
-
-==Misc useful commands==
-
-
-grep
-grep -o #only print the portions of lines that match the regex
-grep -v #print lines that don't match regex
-grep -i #case insensitive
-grep -A4 #print the four lines following each line that matches, -B does same thing with lines before
-
 
 MISC COMMANDS
 date
