@@ -113,6 +113,7 @@ or the start of the command name
  hist gcc
 *Can also set a custom shell prompt in your rc/profile file. You can search for all the options online, but I like having my current directory, which requires this command in the bashrc/profile
  export PS1="\w/ $ "
+*Another nice thing to add is <pre>HISTIGNORE=\&</pre> which doesn't print successive identical commands in your history output
 
 ==Scripts==
 *Consider a script any text file that you can directly execute from the command line.  The first line of the file can be used to indicate which program will interpret the script. e.e, for a bash script
