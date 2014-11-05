@@ -1,3 +1,7 @@
+==Presumed previous knowledge==
+*Understanding of directory structure, moving through directories, copying files/directories, relative and absolute paths
+*Reading man pages
+
 ==Misc handy things==
  cd - #cd back to previous directory
  wc -l #number of lines in file
@@ -10,7 +14,23 @@
  grep -v #reverse match, i.e. print lines that don't match regex
  grep -i #case insensitive
  grep -A4 #print the four lines following each line that matches, -B does same thing with lines before
-
+*|| - if the command before || fails, execute the second command.  Useful for bailing out of a script.
+ ls *.tre || exit #ONLY USE IN A SCRIPT!  Stops executing the script if the command has an error (i.e., no .tre files exist)
+*&& - if the command before && succeeds, execute the second command. Useful for chaining long running commands on the command line
+ tar czf bigdir.tar.gz bigdir && scp bigdir.tar.gz hal.biosci.arizona.edu:
+*date - useful to put timestamps in your files
+ date > outputfile
+*awk - extremely powerful and confusing.  The command to know is
+ awk '{print $2, $4}' filename #print columns 2 and 4 only
+*paste - stick together rows in two files, great for tabular data
+ paste file1 file2
+*sort - sort the lines of a file
+ sort file #sort lines alphanumerically (note, 2 > 10)
+ sort --key=2 -n #sort lines by the second column of tabular data, numerically (i.e., 2 < 10)
+*diff - compare two files
+ 
+uniq
+head/tail
 ==Variables==
 *Variables are critical to scripting.  Bash has no notion of different "types" of variables, i.e. integers, strings, etc.  Everything is a string! 
 *Assignment and reference: 
@@ -161,11 +181,3 @@ where '''for''', '''in''', '''do''' and '''done''' are all required.  Here the v
 *Unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
 
 MISC COMMANDS
-date
-awk '{print $2, $4}' filename #print columns 2 and 4 only
-paste #stick together rows in two files, great for tabular data
-sort #sort lines alphanumerically (note, 2 > 10)
-sort --key=2 -n #sort lines by the second column of tabular data, numerically (i.e., 2 < 10)
-diff
-uniq
-head/tail
