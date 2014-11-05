@@ -200,6 +200,7 @@ where '''for''', '''in''', '''do''' and '''done''' are all required.  Here the v
  TEMP
 ==Some good scripting practices (according to me)==
 *Make variable names all capital, or use some other consistent convention
-*If a filename or path appears multiple times in a script, define it as a variable
+*Quoting variables never hurts, and is highly recommended in test constructs
+*If a filename or path appears multiple times in a script (or might in the future), define it as a variable
 *Use consistent indentation 
 *Unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
