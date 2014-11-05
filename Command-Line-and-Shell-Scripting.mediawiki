@@ -2,7 +2,7 @@
 *Understanding of directory structure, moving through directories, copying files/directories, relative and absolute paths
 *Reading man pages
 
-==Misc handy things==
+==Commands to know==
  cd - #cd back to previous directory
  wc -l #number of lines in file
  cat file1 file2 #spit out the contents of one or a number of files
@@ -33,9 +33,10 @@
  diff -q file1 file2 #a useful usage, only output if the files differ
 *uniq - remove identical adjacent lines, useful with sort
  sort filename | uniq
+*perl command line regex substitution - super handy
+ perl -p -i -e 's/pattern/replacement/g' file #string substitution in a file
  
 
-head/tail
 ==Variables==
 *Variables are critical to scripting.  Bash has no notion of different "types" of variables, i.e. integers, strings, etc.  Everything is a string! 
 *Assignment and reference: 
@@ -110,10 +111,11 @@ or the start of the command name
 ==Scripts==
 *Consider a script any text file that you can directly execute from the command line.  The first line of the file can be used to indicate which program will interpret the script. e.e, for a bash script
  #!/bin/bash
-To make a script executable (i.e., able to be run from the command line with ./filename)
+*To make a script executable (i.e., able to be run from the command line with ./filename)
  chmod +x filename
-
-
+*Scripts can use arguments passed on the command line by referring to $1, $2, etc.
+ ./myscript hello there #call script like this
+ echo $2 $1 # in script, would print "there hello"
 
 ==Looping==
 *Critical for automating anything.  Basic usage is:
