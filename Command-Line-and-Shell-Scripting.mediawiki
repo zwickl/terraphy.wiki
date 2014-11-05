@@ -2,12 +2,16 @@
 *Understanding of directory structure, moving through directories, copying files/directories, relative and absolute paths
 *Reading man pages
 
-==Commands to know==
+==Commands and things to know==
  cd - #cd back to previous directory
  wc -l #number of lines in file
  cat file1 file2 #spit out the contents of one or a number of files
  head -20 file# output file 20 lines of file
  tail -20 file# output file 20 lines of file
+*shell globbing selects files with wildcards
+ ls *.tre #the typical usage
+ ls 000?.tre #? stands for a single character
+ ls 000[01234].tre #regex style character class matching
 *grep is a main workhorse
  grep regexpattern file(s)
  command | grep regexpattern
