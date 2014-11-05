@@ -5,8 +5,10 @@
 ==Misc handy things==
  cd - #cd back to previous directory
  wc -l #number of lines in file
- 
-*grep is a main workhorse of scripting
+ cat file1 file2 #spit out the contents of one or a number of files
+ head -20 file# output file 20 lines of file
+ tail -20 file# output file 20 lines of file
+*grep is a main workhorse
  grep regexpattern file(s)
  command | grep regexpattern
 *Many useful grep usages
@@ -27,9 +29,12 @@
 *sort - sort the lines of a file
  sort file #sort lines alphanumerically (note, 2 > 10)
  sort --key=2 -n #sort lines by the second column of tabular data, numerically (i.e., 2 < 10)
-*diff - compare two files
+*diff - compare two files, line by line
+ diff -q file1 file2 #a useful usage, only output if the files differ
+*uniq - remove identical adjacent lines, useful with sort
+ sort filename | uniq
  
-uniq
+
 head/tail
 ==Variables==
 *Variables are critical to scripting.  Bash has no notion of different "types" of variables, i.e. integers, strings, etc.  Everything is a string! 
