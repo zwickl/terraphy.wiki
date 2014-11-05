@@ -39,7 +39,7 @@ or the start of the command name
  !ssh
 
 ==~/.bashrc or ~/.profile==
-*Where you set things like the PATH variable, but lots of other useful things too
+*Where you set things like the PATH variable, but other useful things too
 *Aliases are shortcuts to a complex command
  alias exp='cd ~/Desktop/GarliDEV/experiments/finalOryzaDataset/' #change to a frequently used directory
  alias lsl='ls -ltrh' #list files in long format, sorted by reverse modify time, with human readable file sizes
@@ -48,7 +48,7 @@ or the start of the command name
  history | grep gcc #list all recent commands that include the string gcc
  alias hist='history | grep' #can alternatively make an alias
  hist gcc
-*Can also set a custom shell prompt. You can search for all the options online, but I like having my current directory, which requires this command in the bashrc/profile
+*Can also set a custom shell prompt in your rc/profile file. You can search for all the options online, but I like having my current directory, which requires this command in the bashrc/profile
  export PS1="\w/ $ "
 
 ==Scripts==
@@ -56,11 +56,6 @@ or the start of the command name
  #!/bin/bash
 To make a script executable (i.e., able to be run from the command line with ./filename)
  chmod +x filename
-
-==Some good practices (according to me)==
-*Make variable names all capital, or use some other consistent convention
-*If a filename or path appears multiple times in a script, define it as a variable
-*Unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
 
 ==Variables==
 *Variables are critical to scripting.  Bash has no notion of different "types" of variables, i.e. integers, strings, etc.  Everything is a string! 
@@ -148,6 +143,11 @@ where '''for''', '''in''', '''do''' and '''done''' are all required.  Here the v
 *Something like this will avoid having to create a ton of paup input files, one for each alignment that you want to calculate pairwise distances for (or have to append paup blocks to the alignment files).
 *Various programs can be passed commands directly like this, including R and paup.
 
+==Some good scripting practices (according to me)==
+*Make variable names all capital, or use some other consistent convention
+*If a filename or path appears multiple times in a script, define it as a variable
+*Use consistent indentation 
+*Unless you are completely certain that your script is correct, try it first while only echoing commands to test your logic
 
 ==Misc useful commands==
 
