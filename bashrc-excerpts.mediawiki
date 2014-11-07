@@ -1,0 +1,125 @@
+==.bashrc suggestions (I use .profile on OS X)==
+
+Here are some idea for things to put in your .bashrc or .profile. Some will need to be changed with your own information. 
+
+<pre>
+
+# Source global definitions
+if [ -f /etc/bashrc ]; then
+    source /etc/bashrc
+fi
+
+#determine OS type, for use below
+OS='unknown'
+unamestr=`uname`
+if [[ "$unamestr" == 'Linux' ]]; then
+   OS='linux'
+elif [[ "$unamestr" == 'Darwin' ]]; then
+   OS='darwin'
+elif [[ ${unamestr:0:6} == 'CYGWIN' ]]; then
+   OS='cygwin'
+fi
+
+#configure the command prompt
+export PS1="\w/ $ "
+
+#ignore sucessive duplicate commands when printing history
+HISTIGNORE=\&
+
+#can define environment variable for a machine
+export HAL=hal.biosci.arizona.edu
+#and an alias to ssh to it
+alias hal='ssh $HAL'
+
+#likewise, can define variables for directories
+export DEV=$HOME/Desktop/GarliDEV/
+export TRUNK=$DEV/googleCodeRepo/trunk/
+#and use them with cd, etc.: cd $TRUNK
+
+#colorized ls output
+if [ $OS = "darwin" ];then
+    alias ls='ls -G'
+elif [ $OS = "linux" ];then
+    alias ls='ls --color=auto'
+fi
+
+#mac specific
+if [[ $OS == 'darwin' ]]; then
+    alias top='top -u'
+    export COPYFILE_DISABLE=true
+
+fi
+
+#some favorite aliases
+#list files in long format, sorted by oldest to newest time, with human readable file sizes 
+alias lsl='ls -ltrh'
+alias hist='history | grep'
+
+#handy functions
+function mark(){
+    #give a directory an arbitrary name, to be used with cdm
+    if [ ! "$#" -eq 1 ];then
+        echo "Enter a name for this mark"
+        return
+    fi
+    mkdir -p $HOME/.markedDirs/
+    pwd > $HOME/.markedDirs/$1
+}
+
+function cdm(){
+    #change to a marked directory defined with "mark" function
+    #using without arguments lists existing marks
+    if [ ! "$#" -eq 1 ];then
+        echo
+        echo "Defined marks"
+        for DIR in $HOME/.markedDirs/*
+        do
+            echo
+            echo ${DIR##*/}
+            cat $DIR
+        done
+        #echo "Enter a named mark"
+        return
+    fi
+    cd `cat $HOME/.markedDirs/$1`
+}
+
+function countFastaSeqs(){
+    for i in $@
+    do
+        echo $i
+        grep '^>' $i | wc -l
+    done
+}
+
+#SGE related functions
+function cdjob(){
+    #given a job number obtained from qstat output, cd to the 
+    #directory where that job was submitted
+    cd `qstat -j $1 | grep cwd | awk '{print $2}'`
+}
+
+function killAllSGE(){
+    for JOB in `qstat | awk '{print $1}' | grep '^[0-9]' | uniq`
+    do
+        qdel $JOB
+    done
+}
+
+function killAllQueued(){
+    for JOB in `qstat | grep qw | awk '{print $1}' | grep '^[0-9]'`
+    do
+        qdel $JOB
+    done
+}
+
+function listJobDirsSGE(){
+    #list all directories where you have a job running
+    for JOB in `qstat | awk '{print $1}' | grep '^[0-9]'`
+    do
+        echo $JOB
+        qstat -j $JOB | grep workdir
+    done
+}
+
+</pre>
