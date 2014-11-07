@@ -1,0 +1,52 @@
+==vimrc==
+Here is most of my .vimrc. I honestly don't remeber what some of it does. Some particularly useful things that are included are incremental search, syntax coloring, the position ruler and restoring your previous cursor position when reopening a file.
+
+<pre>
+
+set bs=2
+set nocompatible
+set t_kb=^?
+
+syntax on
+filetype indent plugin on
+set scrolloff=20
+set incsearch
+set ruler
+set fileformats=unix,dos,mac
+set viminfo='10,\"100,:20,%,n~/.viminfo
+set tabstop=4
+set shiftwidth=4
+set expandtab
+set softtabstop=4
+set autoindent
+set hlsearch
+set backspace=indent,eol,start
+nnoremap <C-L> :nohl<CR><C-L>
+autocmd BufRead *.py set cinwords=if,elif,else,for,while,try,except,finally,def,class
+
+set pastetoggle=<F2>
+
+if has("autocmd")
+au BufReadPost * if line("'\"") > 0 && line("'\"") <= line("$") | exe "normal g'\"" | endif
+endif
+
+"this makes nice columns in the editor
+function! Col()
+    :%!column -t
+endfunction
+
+:map <F2> :call Col()<CR>
+
+function! ResCur()
+    if line("'\"") <= line("$")
+      normal! g`"
+      return 1
+    endif
+endfunction
+
+augroup resCur
+    autocmd!
+    autocmd BufWinEnter * call ResCur()
+augroup END
+
+</pre>
