@@ -1,1 +1,11 @@
-Files required by or created by terraphy
+Terraphy takes several input files from the user, then processes them to create intermediate files that are the input to subsequent terraphy functions
+
+<b>parent tree</b>
+--parent-tree-file
+An arbitrary tree that lies on the terrace that is the focus of the terrace analysis.  The tree must be rooted, outgroup rooting with any taxon containing sequence for all loci gives equivalent results.   Other trees existing on same terrace as this tree can be counted, enumerated or summarized in a consensus.
+
+<b>alignment file
+--alignment-file
+The alignment 
+
+  
