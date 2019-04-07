@@ -6,6 +6,6 @@ An arbitrary tree that lies on the terrace that is the focus of the terrace anal
 
 <b>alignment file
 --alignment-file
-The alignment 
+The alignment file is used soley to determine taxon coverage
 
   
