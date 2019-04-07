@@ -2,6 +2,10 @@ Terms used in terrace theory and the software
 
 Coverage pattern
 
+Locus
+
 reference taxon (or comprehensive taxon)
 
 Parent tree
+
+Edge-length model
