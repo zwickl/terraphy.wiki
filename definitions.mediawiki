@@ -2,4 +2,6 @@ Terms used in terrace theory and the software
 
 Coverage pattern
 
+reference taxon (or comprehensive taxon)
+
 Parent tree
