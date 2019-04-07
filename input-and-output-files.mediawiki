@@ -2,10 +2,19 @@ Terraphy takes several input files from the user, then processes them to create 
 
 <b>parent tree</b>
 --parent-tree-file
+
 An arbitrary tree that lies on the terrace that is the focus of the terrace analysis.  The tree must be rooted, outgroup rooting with any taxon containing sequence for all loci gives equivalent results.   Other trees existing on same terrace as this tree can be counted, enumerated or summarized in a consensus.
 
-<b>alignment file
+<b>alignment file</b>
 --alignment-file
-The alignment file is used soley to determine taxon coverage
+
+The alignment file is used soley to determine taxon coverage.  It should be in nexus format and include a sets block that indicates the extent of each locus, e.g. :
+
+begin sets;
+charset locus1 = 1-1603;
+charset locus2 = 1604-3290;
+charset locus3 = 3291-5074;
+end;
+
 
   
