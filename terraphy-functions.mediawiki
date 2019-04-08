@@ -1,1 +1,9 @@
-What terraphy can do
+
+==Consensus trees==
+
+--strict
+
+Strict consensus of trees on a terrace.  Requires triplet file. output is to screen (stdout)
+e.g using a triplety file named triplets and writing the consensus to strict.tre
+terraphy.main.py --strict --triplet-file triplets > strict.tre
+
