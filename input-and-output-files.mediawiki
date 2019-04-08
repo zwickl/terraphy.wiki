@@ -8,7 +8,7 @@ Files are specified with command line flags.  Output is generally written to the
 <b>parent tree</b>
 --parent-tree-file
 
-An arbitrary tree that lies on the terrace that is the focus of the terrace analysis.  <b>The tree must be rooted</b>. outgroup rooting with any taxon containing sequence for all loci gives equivalent results.   Other trees existing on same terrace as this tree can be counted, enumerated or summarized in a consensus.
+An arbitrary tree that lies on the terrace that is the focus of the terrace analysis.  May be in nexus or newick format. <b>The tree must be rooted</b>. Outgroup rooting with any taxon containing sequence for all loci gives equivalent results.   Other trees existing on same terrace as this tree can be counted, enumerated or summarized in a consensus.
 
 <b>alignment file</b>
 --alignment-file
