@@ -1,20 +1,50 @@
 Terraphy takes several input files from the user, then processes them to create intermediate files that are the input to subsequent terraphy functions
 
+Files are specified with command line flags.  Output is generally written to the screen (stdout), so can be redirected to a file.  i.e., To process the "myalignment.nex" file and write the output of the --coverage command to the file "subsets"
+
+ terraphy.main.py --coverage --alignment-file myalignment.nex > subsets
+
+==user provided files==
 <b>parent tree</b>
 --parent-tree-file
 
-An arbitrary tree that lies on the terrace that is the focus of the terrace analysis.  The tree must be rooted, outgroup rooting with any taxon containing sequence for all loci gives equivalent results.   Other trees existing on same terrace as this tree can be counted, enumerated or summarized in a consensus.
+An arbitrary tree that lies on the terrace that is the focus of the terrace analysis.  <b>The tree must be rooted</b>. outgroup rooting with any taxon containing sequence for all loci gives equivalent results.   Other trees existing on same terrace as this tree can be counted, enumerated or summarized in a consensus.
 
 <b>alignment file</b>
 --alignment-file
 
 The alignment file is used soley to determine taxon coverage.  It should be in nexus format and include a sets block that indicates the extent of each locus, e.g. :
 
-begin sets;
-charset locus1 = 1-1603;
-charset locus2 = 1604-3290;
-charset locus3 = 3291-5074;
-end;
+ begin sets;
+ charset locus1 = 1-1603;
+ charset locus2 = 1604-3290;
+ charset locus3 = 3291-5074;
+ end;
 
+==preprocessing files==
+
+<b>subset file<b> --subset-file
+A file summarizing the taxon coverage pattern, i.e. which taxa have sequence available for each locus
+
+Created from the alignment file with the --coverage command, e.g
+ terraphy.main.py --coverage --alignment-file myalignment.nex > subsets
+
+The subset file is required input for the --display and --list-terraces commands
+
+<b>subtree file</b> --subtree-file
+A file with one tree per locus, representing the parent tree pruned down to only those taxa having sequence for that locus
+
+Created from the subset and parent tree files with the --display command, i.e.
+ terraphy.main.py --display --parent-tree-file parent.tre --subset-file subsets > subtrees
+
+The subtree file is required for the --triplets command
+
+<b>triplets file</b> --triplet-file
+A file summarizing the topology of one or more trees by breaking them into "rooted triplets"
+
+Created from a subtree file with the --triplets command, i.e. 
+ terraphy.main.py --triplets --subtree-file subtrees > triplets
+
+The triplets file is required for the --count-parents, --generate-parent, --build and --strict commands
 
   
