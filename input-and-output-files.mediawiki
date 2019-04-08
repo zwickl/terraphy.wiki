@@ -1,8 +1,12 @@
-Terraphy takes several input files from the user, then processes them to create intermediate files that are the input to subsequent terraphy functions
+Terraphy takes several input files from the user, then processes them to create intermediate files that are the input to subsequent Terraphy functions
 
 Files are specified with command line flags.  Output is generally written to the screen (stdout), so can be redirected to a file.  i.e., To process the "myalignment.nex" file and write the output of the --coverage command to the file "subsets"
 
  terraphy.main.py --coverage --alignment-file myalignment.nex > subsets
+
+<b>formats</b>
+Tree files may be in either nexus or newick (parenthetical notation) format.  The format doesn't need to be specified, Terraphy will attempt to diagnose it.
+Output trees (written to stdout) will be in newick format, unless the --nexus flag is used
 
 ==user provided files==
 <b>parent tree</b>
@@ -20,6 +24,10 @@ The alignment file is used soley to determine taxon coverage.  It should be in n
  charset locus2 = 1604-3290;
  charset locus3 = 3291-5074;
  end;
+
+<b>Trees to be assigned to terraces</b> --treefiles-to-assign
+
+Used with the --list-terraces command
 
 ==preprocessing files==
 
@@ -45,6 +53,27 @@ A file summarizing the topology of one or more trees by breaking them into "root
 Created from a subtree file with the --triplets command, i.e. 
  terraphy.main.py --triplets --subtree-file subtrees > triplets
 
-The triplets file is required for the --count-parents, --generate-parent, --build and --strict commands
+The triplets file is required for the --count-parents, --generate-parents, --build and --strict commands
 
-  
+==Miscellaneous options==
+
+<b>--auto</b>
+Use this flag to simplify creation and use of preprocessing files.
+
+Normally command output is written to stdout (the screen), and must be redirected to file.  With the --auto argument, the output of the --subsets, --subtrees and --triplets files will be written to the filenames auto.subsets, auto.subtrees and auto.triplets, respectively.
+
+When the --auto argument is specified with an analysis that requires one of the preproccessing files (e.g., --strict), Terraphy will look for files named auto.subsets, auto.subtrees and auto.triplets instead of requiring them to be specified on the command line
+
+Using the --auto argument, passing both of the user provided input files (alignment and parent tree) and specifying an analysis (e.g, --build), will cause all preproccessing files to be created, such that subsequent analyses are very simple
+
+This command:
+ terraphy.main.py --auto --alignment-file $ALN --parent-tree-file $TREE  --build
+will create the preprocessing files and build tree
+
+Then this command will reuse the same preprocessing commands
+ terraphy.main.py --auto --count-parents
+
+<b>--nexus</b>
+Produce output trees in nexus format, instead of the default newick format
+
+ 
