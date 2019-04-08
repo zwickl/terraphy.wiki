@@ -21,7 +21,11 @@
 <B>References</B>
 
 Dobrin, B., D. Zwickl, and M. J. Sanderson. 2018. The prevalence of terraced treescapes in phylogenetic data sets. BMC Evol. Biol., 18:46.
+
 Sanderson M.J., McMahon M.M., Steel M. 2010. Phylogenomics with incomplete taxon coverage: The limits to inference. BMC Evolutionary Biology 10.
+
 Sanderson M.J., McMahon M.M., Steel M. 2011. Terraces in phylogenetic tree space. Science 333:448-450.
+
 Sanderson, M. J., M. M. McMahon, A. Stamatakis, D. Zwickl and M. Steel. 2015. Impacts of terraces on phylogenetic inference. Syst. Biol. 64:709-726.
+
 Steel M., Sanderson M.J. 2010. Characterizing phylogenetically decisive taxon coverage. Applied Mathematics Letters 23:82-86.
