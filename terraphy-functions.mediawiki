@@ -26,4 +26,8 @@ Create all parent trees that are compatible with the provided triplet file, i.e.
 e.g using a triplet file named triplets and writing to allParents.tre
  terraphy.main.py --count parents --triplet-file triplets > allParents.tre
 
+==Miscellaneous==
+--list-terraces
+Take input tree file(s) and assign trees to terraces.  Requires --treefiles-to-assign and --subset options.  Output is to screen (stdout)
+ terraphy.main.py --list-terraces --subset file subsets --treefiles-to-assign
 
