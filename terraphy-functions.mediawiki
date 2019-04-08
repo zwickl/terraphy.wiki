@@ -14,6 +14,7 @@ Compute "BUILD" (=Adams) consensus tree (Ajo et al. 1981). Requires triplet file
 e.g using a triplet file named triplets and writing the consensus to build.tre
 terraphy.main.py --build --triplet-file triplets > build.tre
 
+==Parent trees on terrace==
 --count-parents
 
 Count the number of parent trees that are compatible with the provided triplet file, i.e. the number of trees on the terrace. Output is to screen (stdout)
