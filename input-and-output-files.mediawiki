@@ -12,7 +12,7 @@ Output trees (written to stdout) will be in newick format, unless the --nexus fl
 <b>parent tree</b>
 --parent-tree-file
 
-An arbitrary tree that lies on the terrace that is the focus of the terrace analysis.  May be in nexus or newick format. <b>The tree must be rooted</b>. Outgroup rooting with any taxon containing sequence for all loci gives equivalent results.   Other trees existing on same terrace as this tree can be counted, enumerated or summarized in a consensus.
+An arbitrary tree that lies on the terrace that is the focus of the terrace analysis.  May be in nexus or newick format. <b>The tree must be rooted and binary</b>. Outgroup rooting with any taxon containing sequence for all loci gives equivalent results.   Other trees existing on same terrace as this tree can be counted, enumerated or summarized in a consensus. Results are not guaranteed to be correct for a non-binary input tree. This is a shortcoming of available theory rather than the code. If your input tree has polytomies in it, you can provide an arbitrary binary resolution (or try several) for exact results.
 
 <b>alignment file</b>
 --alignment-file
