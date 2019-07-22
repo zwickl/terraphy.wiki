@@ -1,11 +1,11 @@
 
-<b>Terraphy:
-Various analyses and utilities related to phylogenetic terraces</b>
+==Terraphy==
+Various analyses and utilities related to phylogenetic terraces
 
-Terrace Theory
+====Terrace Theory====
 Phylogenetic terraces are a phenomenon in which potentially large number of phylogenetic trees have exactly identical scores under the maximum likelihood or parsimony optimality criteria.  Terraces come about solely because of the pattern of gene presence/absence (aka taxon coverage) in a multilocus phylogenetic analysis.  In the likelihood context terraces only arise when using partitioned likelihood models that assume "unlinked" branch length parameters across loci, i.e. when independent branch lengths are estimated for each branch for each locus (aka partition).
 
-Input files and formats
+====Input files and formats====
 
 Only two pieces of  information must be provided to the software. The First is the pattern of taxon coverage, i.e, which loci are sampled for each taxon.  Secondly the software must be provided an input "parent" tree.  The taxon coverage matrix is generally inferred from a sequence alignment, but the sequences themselves are irrelevant to the concept of terraces.  
 
