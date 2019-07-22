@@ -4,17 +4,21 @@ Files are specified with command line flags.  Output is generally written to the
 
  terraphy.main.py --coverage --alignment-file myalignment.nex > subsets
 
-<b>formats</b>
+'''formats'''
+
 Tree files may be in either nexus or newick (parenthetical notation) format.  The format doesn't need to be specified, Terraphy will attempt to diagnose it.
 Output trees (written to stdout) will be in newick format, unless the --nexus flag is used
 
 ==user provided files==
-<b>parent tree</b>
+
+===parent tree===
+
 --parent-tree-file
 
 An arbitrary tree that lies on the terrace that is the focus of the terrace analysis.  May be in nexus or newick format. <b>The tree must be rooted and binary</b>. Outgroup rooting with any taxon containing sequence for all loci gives equivalent results.   Other trees existing on same terrace as this tree can be counted, enumerated or summarized in a consensus. Results are not guaranteed to be correct for a non-binary input tree. This is a shortcoming of available theory rather than the code. If your input tree has polytomies in it, you can provide an arbitrary binary resolution (or try several) for exact results.
 
-<b>alignment file</b>
+===alignment file===
+
 --alignment-file
 
 The alignment file is used soley to determine taxon coverage.  It should be in nexus format and include a sets block that indicates the extent of each locus, e.g. :
@@ -25,13 +29,20 @@ The alignment file is used soley to determine taxon coverage.  It should be in n
  charset locus3 = 3291-5074;
  end;
 
-<b>Trees to be assigned to terraces</b> --treefiles-to-assign
+===Trees to be assigned to terraces=== 
+
+--treefiles-to-assign
 
 Used with the --list-terraces command
 
 ==preprocessing files==
 
-<b>subset file<b> --subset-file
+These files are created by Terraphy, and used as input to Terraphy for subsequent analysis steps
+
+===subset file===
+
+--subset-file
+
 A file summarizing the taxon coverage pattern, i.e. which taxa have sequence available for each locus
 
 Created from the alignment file with the --coverage command, e.g
@@ -39,7 +50,10 @@ Created from the alignment file with the --coverage command, e.g
 
 The subset file is required input for the --display and --list-terraces commands
 
-<b>subtree file</b> --subtree-file
+===subtree file===
+
+--subtree-file
+
 A file with one tree per locus, representing the parent tree pruned down to only those taxa having sequence for that locus
 
 Created from the subset and parent tree files with the --display command, i.e.
@@ -47,7 +61,10 @@ Created from the subset and parent tree files with the --display command, i.e.
 
 The subtree file is required for the --triplets command
 
-<b>triplets file</b> --triplet-file
+===triplets file===
+
+--triplet-file
+
 A file summarizing the topology of one or more trees by breaking them into "rooted triplets"
 
 Created from a subtree file with the --triplets command, i.e. 
@@ -57,7 +74,7 @@ The triplets file is required for the --count-parents, --generate-parents, --bui
 
 ==Miscellaneous options==
 
-<b>--auto</b>
+===--auto===
 Use this flag to simplify creation and use of preprocessing files.
 
 Normally command output is written to stdout (the screen), and must be redirected to file.  With the --auto argument, the output of the --subsets, --subtrees and --triplets files will be written to the filenames auto.subsets, auto.subtrees and auto.triplets, respectively.
@@ -73,7 +90,7 @@ will create the preprocessing files and build tree
 Then this command will reuse the same preprocessing commands
  terraphy.main.py --auto --count-parents
 
-<b>--nexus</b>
+===--nexus===
 Produce output trees in nexus format, instead of the default newick format
 
  
