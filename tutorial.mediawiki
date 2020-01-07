@@ -1,75 +1,64 @@
 
 WORK IN PROGRESS
 
+=Terraphy Tutorial Exercise=
+Actual steps that you must perform in this exercise appear in '''bold'''. The remainder is informational or discussion.
 
-=Terraphy Tutorial Exercise
-Actual steps that you must perform in this exercise appear in 'bold'. The remainder is informational or discussion.
+==Preparation and Install==
+===Download files===
+Obtain the program and example files in one of the following ways:
 
-==Preparation and Install 
+*checkout the source using either git or svn:
+ git clone https://github.com/zwickl/terraphy.git
+ svn checkout https://github.com/zwickl/terraphy/trunk terraphy
+*download as zip bundle:
+ https://github.com/zwickl/terraphy/archive/master.zip
 
-Download and uncompress the terraphy-TreesInTheDersert.zip file from the Google Drive TreesInDesert->Exercises folder:
-https://drive.google.com/open?id=1A9QHWaCPJOZ8z3rtgR9-sIA-IpRU-HQk
-
-The zip file contains everything that you would get by downloading the program from github, plus extra exercises for this workshop, in the  TreesInTheDesertExercise directory
-
-Terraphy is a Python package and as such must generally be installed into a python distribution.  It requires the soon to be deprecated Python 2.  The only dependency is the Dendropy phylogenetics package (https://dendropy.org/)
-
-For this exercise you have two options
-
-If
-You have a mac and want to keep things simple
-Use prebuilt Mac Terraphy bundle
-You are using  Linux, Windows or just want to fully install the package 
-In the terraphy-TreesInTheDesert directory
-Type 
+===Installation===
+*Terraphy is a Python package and as such must generally be installed into a python distribution.  It requires the soon to be deprecated Python 2.  The only dependency is the Dendropy phylogenetics package (https://dendropy.org/)
+To install, in the top level terraphy directory, type 
  sudo python setup.py install
 This will install the Terraphy and Dendropy packages, and should place the terraphy.main.py script in your PATH, so that it can be directly executed from the command line by typing terraphy.main.py
 
+*Alternatively, if you are using a Mac OS X computer, you may use the precompiled version of Terraphy, which doesn't even require a Python installation. This file is named terraphy.main.standalone.OSX, and appears in the scripts directory. You can copy it to a location in your PATH (and subsequently execute it by typing terraphy.main.standalone.OSX), or simply copy it to the directory where you would like to execute it (and execute it by typing ./terraphy.main.standalone.OSX).
 
-
-
-
-
-
-
-
-**Using Terraphy
+==Using Terraphy==
 Terraphy is executed only from the command line.  Input filenames are passed with command line flags, and output is written to stdout (the screen).  The output can be redirected to file using >
 
 e.g.,
  terraphy.main.py --coverage --alignment-file myalignment.nex > subsets
 Would perform the --coverage function using the alignment file myalignment.nex, and write the output to a file named subsets
 
-***INPUT
+===Input===
 Only two input files must be provided by the user
 A nexus formatted alignment including a SETS block containing charsets delineating the “loci” 
 A “parent” tree file in nexus or newick format.  The tree must be rooted, and outgroup rooting with any taxon that was sampled for all loci will give equivalent results.  All subsequent terrace analyses will pertain to the terrace on which this parent tree lies
 
-***PREPROCESSING
+===Preprocessing===
 Terraphy creates several preprocessing files, which are used as input for further terraphy analyses
-The “subset file” summarizes the taxon coverage matrix and is generated from the alignment file
-The “subtree file” contains a number of trees, one per locus.  Each is simply the parent tree pruned down to contain only the taxa sampled for that locus
-The “triplet file” represents a summary of all pertinent topological information present in the subtree file, represented as rooted triplets of taxa (three taxon trees)
+*The “subset file” summarizes the taxon coverage matrix and is generated from the alignment file
+*The “subtree file” contains a number of trees, one per locus.  Each is simply the parent tree pruned down to contain only the taxa sampled for that locus
+*The “triplet file” represents a summary of all pertinent topological information present in the subtree file, represented as rooted triplets of taxa (three taxon trees)
 
- MAIN ANALYSES
+===Primary Analyses===
 Using the “triplet file” as input, Terraphy can perform the following analyses, all of which pertain to the terrace containing the parent tree
-Count the number of trees on the terrace (--count-parents)
+*Count the number of trees on the terrace (--count-parents)
 Create  a strict consensus tree of all trees on the terrace (This can be computationally infeasible on poorly sampled datasets) (--strict)
-Create a BUILD consensus tree (=Adams consensus) of all trees on the terrace.  This tree is more resolved than the strict consensus tree, but its interpretation is difficult (--build)
-Generate all trees on the terrace (This can be infeasible both computationally and in terms of disk storage for large terraces) (--generate-parents)
+*Create a BUILD consensus tree (=Adams consensus) of all trees on the terrace.  This tree is more resolved than the strict consensus tree, but its interpretation is difficult (--build)
+*Generate all trees on the terrace (This can be infeasible both computationally and in terms of disk storage for large terraces) (--generate-parents)
 
-OTHER ANALYSES/OPTIONS
-The nodes of the strict and BUILD consensus trees may be annotated with the number of alternative topological resolutions within that clade (--annotate-clades)
+===Other analyses/Options===
+*The nodes of the strict and BUILD consensus trees may be annotated with the number of alternative topological resolutions within that clade (--annotate-clades)
 Given an arbitrary set of trees (specified with the --treefiles-to-assign argument), the trees may be categorized as to which lie on the same terraces.
 
-Running the Exercises
+==Running the tutorial Exercises==
 There is really no reason that Terraphy should be run by directly typing out commands, particularly because it must be executed several time to create the preprocessing files.  Shell scripts should generally be used to automate all of the analyses.
 
 A comprehensive shell script has been provided for this exercise.  It automates everything.
-In the TreesIntheDesertExercise/ directory, edit the file run_all_analyses.sh 
+In the examples/tutorial/ directory, edit the file run_all_analyses.sh 
 Near the top of the file there are instructions for how to alter the file depending on your choice regarding installation at the beginning of this exercise. You should not have to modify below the “INDIR” on line 15, but you do need to uncomment one definition of the TERRAPHY variable on line 7 or 9. 
 You may then start the analyses by executing                                ./run_all_analyses.sh
-The analyses should complete in a few minutes.  The preprocessing files will have been written to the preprocessing/ directory, and other output files will appear in the TreesIntheDesertExercise/ directory.  
+The analyses should complete in a few minutes.  The preprocessing files will have been written to the preprocessing/ directory, and other output files will appear in the examples/tutorial/ directory.  
 
 The dataset used for this example is a 124 taxon x 77 locus subset of the full 372 taxon x 79 locus primate dataset of Springer et al., 2012.
 The taxon subset represents the Catarrhini clade (all apes and old-world monkeys), minus the macaques.  
@@ -80,12 +69,13 @@ The --list-terraces command is run on 21 trees inferred by maximum likelihood.  
 
 Take a look at the output files and trees.  Figtree does a good job of visualizing the clade annotations that indicate which parts of the tree suffer from terrace ambiguity
 
-Optional exercise:
+==Optional exercise==
 
 I simulated partial taxon coverage using the same Springer et al., dataset, creating datasets with probability of sampling each locus for each taxon of 0.2, 0.3 and 0.5.  The coverage in the real dataset was approx 0.4.  
 This pattern of random shotgun sampling is clearly unrealistic
 Testing whether certain traits have caused amplified diversification: an improved method based on a model of random speciation and extinctionEdit the run_simulated_coverage.sh script to choose the copy of Terraphy to use, as you did above
-Execute                                                                          ./run_simulated_coverage.sh
+then execute                                                                          
+./run_simulated_coverage.sh
 Analysis results will be written to the simulatedCoverage.output directory.
 Observe the output files in the simulatedCoverage.output/ directory and note how coverage proportion changes terrace properties
 
