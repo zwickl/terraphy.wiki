@@ -42,21 +42,23 @@ Terraphy creates several preprocessing files, which are used as input for furthe
 ===Primary Analyses===
 Using the “triplet file” as input, Terraphy can perform the following analyses, all of which pertain to the terrace containing the parent tree
 *Count the number of trees on the terrace (--count-parents)
-Create  a strict consensus tree of all trees on the terrace (This can be computationally infeasible on poorly sampled datasets) (--strict)
+*Create  a strict consensus tree of all trees on the terrace (This can be computationally infeasible on poorly sampled datasets) (--strict)
 *Create a BUILD consensus tree (=Adams consensus) of all trees on the terrace.  This tree is more resolved than the strict consensus tree, but its interpretation is difficult (--build)
 *Generate all trees on the terrace (This can be infeasible both computationally and in terms of disk storage for large terraces) (--generate-parents)
 
 ===Other analyses/Options===
 *The nodes of the strict and BUILD consensus trees may be annotated with the number of alternative topological resolutions within that clade (--annotate-clades)
-Given an arbitrary set of trees (specified with the --treefiles-to-assign argument), the trees may be categorized as to which lie on the same terraces.
+
+*Given an arbitrary set of trees (specified with the --treefiles-to-assign argument), the trees may be categorized as to which lie on the same terraces.
 
 ==Running the tutorial Exercises==
 There is really no reason that Terraphy should be run by directly typing out commands, particularly because it must be executed several time to create the preprocessing files.  Shell scripts should generally be used to automate all of the analyses.
 
 A comprehensive shell script has been provided for this exercise.  It automates everything.
-In the examples/tutorial/ directory, edit the file run_all_analyses.sh 
+'''In the examples/tutorial/ directory, edit the file run_all_analyses.sh''' 
 Near the top of the file there are instructions for how to alter the file depending on your choice regarding installation at the beginning of this exercise. You should not have to modify below the “INDIR” on line 15, but you do need to uncomment one definition of the TERRAPHY variable on line 7 or 9. 
-You may then start the analyses by executing                                ./run_all_analyses.sh
+You may then start the analyses by executing                                
+ ./run_all_analyses.sh
 The analyses should complete in a few minutes.  The preprocessing files will have been written to the preprocessing/ directory, and other output files will appear in the examples/tutorial/ directory.  
 
 The dataset used for this example is a 124 taxon x 77 locus subset of the full 372 taxon x 79 locus primate dataset of Springer et al., 2012.
@@ -74,7 +76,7 @@ I simulated partial taxon coverage using the same Springer et al., dataset, crea
 This pattern of random shotgun sampling is clearly unrealistic
 Testing whether certain traits have caused amplified diversification: an improved method based on a model of random speciation and extinctionEdit the run_simulated_coverage.sh script to choose the copy of Terraphy to use, as you did above
 then execute                                                                          
-./run_simulated_coverage.sh
+ ./run_simulated_coverage.sh
 Analysis results will be written to the simulatedCoverage.output directory.
 Observe the output files in the simulatedCoverage.output/ directory and note how coverage proportion changes terrace properties
 
