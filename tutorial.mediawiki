@@ -14,8 +14,8 @@ Actual steps that you must perform in this exercise appear in bold. The remainde
 *download as zip bundle: [https://github.com/zwickl/terraphy/archive/master.zip]
 
 ===Installation===
-*Terraphy is a Python package and as such must generally be installed into a python distribution.  It will run on Python version 2 or 3.  The only dependency is the Dendropy phylogenetics package (https://dendropy.org/)
-::To install, in the top level terraphy directory, type 
+*Terraphy is a Python package and as such must generally be installed into a python distribution.  It will run on Python version 2 or 3.  The only dependency is the Dendropy phylogenetics package (https://dendropy.org/).
+::To install Terraphy and its dependecies, in the top level terraphy directory, type 
  sudo python setup.py install
 ::This will install the Terraphy and Dendropy packages, and should place the terraphy.main.py script in your PATH, so that it can be directly executed from the command line by typing terraphy.main.py
 
