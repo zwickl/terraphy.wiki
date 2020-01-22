@@ -6,7 +6,7 @@ Actual steps that you must perform in this exercise appear in bold. The remainde
 
 ==Preparation and Install==
 ===Download program files===
-Obtain the program and example files in one of the following ways:
+'''Obtain the program and example files in one of the following ways''':
 
 *checkout the source using either git or svn:
  git clone https://github.com/zwickl/terraphy.git
@@ -55,7 +55,9 @@ Using the “triplet file” as input, Terraphy can perform the following analys
 There is really no reason that Terraphy should be run by directly typing out commands, particularly because it must be executed several time to create the preprocessing files.  Shell scripts should generally be used to automate all of the analyses.
 
 A comprehensive shell script has been provided for this exercise.  It automates everything.
+
 '''In the examples/tutorial/ directory, edit the file run_all_analyses.sh''' 
+
 Near the top of the file there are instructions for how to alter the file depending on your choice regarding installation at the beginning of this exercise. You should not have to modify below the “INDIR” on line 15, but you do need to uncomment one definition of the TERRAPHY variable on line 7 or 9. 
 You may then start the analyses by executing                                
  ./run_all_analyses.sh
