@@ -2,7 +2,7 @@
 WORK IN PROGRESS
 
 =Terraphy Tutorial Exercise=
-Actual steps that you must perform in this exercise appear in '''bold'''. The remainder is informational or discussion.
+Actual steps that you must perform in this exercise appear in bold. The remainder is informational or discussion.
 
 ==Preparation and Install==
 ===Download program files===
