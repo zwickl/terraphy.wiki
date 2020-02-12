@@ -9,3 +9,6 @@ A phylogenetic terrace is a sometimes very large set of phylogenetic trees that 
 
 Only two pieces of  information must be provided to the software. The first is the pattern of taxon coverage, i.e, which loci are sampled for each taxon.  The second is the input "parent" tree.  The taxon coverage matrix is generally inferred from a sequence alignment, but the sequences themselves are irrelevant to the concept of terraces.  
 
+====Getting started====
+
+We recommend jumping to the "Tutorial" page for information about installation and getting started quickly.
