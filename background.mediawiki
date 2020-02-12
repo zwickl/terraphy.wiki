@@ -8,7 +8,7 @@ Although many factors can interact with patterns of missing data to affect tree 
 
 	With respect to their optimality scores, trees on a terrace are like "exchangeable particles", adding considerable ambiguity and computational expense to phylogeny inference. However, we have identified several properties of terraces which make them tractable (Sanderson et al. 2011): trees on a terrace can be enumerated efficiently without further heuristic search; they can be summarized by consensus trees which can be constructed in polynomial time; they all belong to the same tree island; and testing if two trees are on the same terrace can be done efficiently without further heuristic search.
 
-===Conditions leading to terraces===
+====Conditions leading to terraces====
 Terraces can occur whenever phylogenetic trees are constructed from multiple ''blocks'' of characters by optimizing a ''score'' associated with each block and a candidate tree, ''T''. A block, ''B'', might be just a single character, or it could be all the characters for an entire locus, etc. Suppose there are ''N'' taxa for tree ''T''. Two properties together are sufficient for terraces to occur (Steel 2016):
 
 1. For a given block of characters, suppose data are missing for the entire block for exactly ''n'' taxa. Let the tree ''T*'' be the tree ''T'' with these ''n'' taxa removed. Then the score, ''S(B,T)'' must be the same as ''S(B,T*)''.
@@ -17,7 +17,7 @@ Terraces can occur whenever phylogenetic trees are constructed from multiple ''b
 
 For maximum parsimony, condition 1 and 2 are true even if blocks are just individual characters. For maximum likelihood, much depends on the model of evolution and how it is set up within and between blocks. For example, if the model includes a rate parameter that is the same for all blocks (e.g., all genes evolve at the same rate), the second condition does not hold, because data in any block can affect the estimation of that rate parameter and therefore the total likelihood score cannot be linearly decomposed. On the other hand, if the substitution model is set up so that each locus is ''edge-unlinked'', having different rate parameters across edges and blocks, then condition 2 does hold.
 
-===Extensions to gene tree settings===
+====Extensions to gene tree settings====
 Terraces can also arise in very different species tree reconstruction approaches, such as those that infer a species tree, ''S'' from a collection of gene trees, ''G'' using the so-called gene tree reconciliation framework (Page 1994). In this setting, a "block" is a gene tree rather than a set of characters, but otherwise the definitions hold. The individual gene trees may have taxa missing relative to the entire set of taxa on ''S''. Terraces can occur for at least two kinds of optimality scores in this setting.
 
 1. Duplication score in gene family trees. Gene families with multiple paralogs due to gene duplication can be used to infer a species tree by computing the ''duplication score'', ''D(S,G)'', for a gene tree imbedded in a candidate species tree, and then taking the sum across all gene trees. This score is linear and is unaffected by partial taxon coverage, so both necessary properties for terraces hold. However, scores involving losses of genes appear to be more complex and dependent on the details of the partial sampling.
