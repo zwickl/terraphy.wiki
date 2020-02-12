@@ -15,7 +15,7 @@ Terraces can occur whenever phylogenetic trees are constructed from multiple ''b
 
 2. The total score across all ''m'' blocks of characters, ''B_i'', must be the sum of individual scores for each block (i.e., linear), ''S(B,T)=S(B_1,T)+S(B_2,T)+...+S(B_m,T),''.
 
-For maximum parsimony, condition 1 and 2 are true even if blocks are just individual characters. For maximum likelihood, much depends on the model of evolution and how it is set up within and between blocks. For example, if the model includes a rate parameter that is the same for all blocks (e.g., all genes evolve at the same rate).
+For maximum parsimony, condition 1 and 2 are true even if blocks are just individual characters. For maximum likelihood, much depends on the model of evolution and how it is set up within and between blocks. For example, if the model includes a rate parameter that is the same for all blocks (e.g., all genes evolve at the same rate), the second condition does not hold, because data in any block can affect the estimation of that rate parameter and therefore the total likelihood score cannot be linearly decomposed. On the other hand, if the substitution model is set up so that each locus is ''edge-unlinked'', having different rate parameters across edges and blocks, then condition 2 does hold.
 
 ===Extensions to gene tree settings===
 
