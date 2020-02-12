@@ -8,6 +8,11 @@ Although many factors can interact with patterns of missing data to affect tree 
 
 	With respect to their optimality scores, trees on a terrace are like "exchangeable particles", adding considerable ambiguity and computational expense to phylogeny inference. However, we have identified several properties of terraces which make them tractable (Sanderson et al. 2011): trees on a terrace can be enumerated efficiently without further heuristic search; they can be summarized by consensus trees which can be constructed in polynomial time; they all belong to the same tree island; and testing if two trees are on the same terrace can be done efficiently without further heuristic search.
 
+===Conditions leading to terraces===
+Terraces can occur whenever phylogenetic trees are constructed from multiple ''blocks'' of characters by optimizing a ''score'' associated with each block and a candidate tree, ''T''. A block, ''B'', might be just a single character, or it could be all the characters for an entire locus, etc. Suppose there are ''N'' taxa for tree ''T''. Two properties together are sufficient for terraces to occur:
+
+1. For a given block of characters, suppose data are missing for the entire block for exactly ''n'' taxa. Let the tree ''T*'' be the tree ''T'' with these ''n'' taxa removed. Then the score, ''S(B,T)'' must be the same as ''S(B,T*)''.
+
 ====Prevalence of terraces==== 
 Terraces are not found in all large-scale data sets, but they are characteristic of phylodiversity studies aimed at maximizing the number of taxa (Dobrin et al. 2018). Terrace size can scale exponentially with the number of taxa and can thus be huge in large studies. The optimal tree reported in one study of 7,000 bird taxa is on a terrace with 10^388 other trees. Generally, the sampling properties of multilocus data sets predict the scale of their terraces: Figure 3 in Dobrin et al. (2018) shows the observed correlation between percentage of missing taxon samples and terrace size, and Figure 4 shows how a sampling adequacy measure (a function of missing data percentage and taxon number) roughly predicts whether the terrace found in a data set will be large or small.
 
