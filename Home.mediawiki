@@ -2,8 +2,8 @@
 ==Terraphy==
 Various analyses and utilities related to phylogenetic terraces
 
-====Terrace Theory====
-Phylogenetic terraces are a phenomenon in which potentially large number of phylogenetic trees have exactly identical scores under the maximum likelihood or parsimony optimality criteria.  Terraces come about solely because of the pattern of data presence/absence (aka taxon coverage) in a multilocus phylogenetic analysis.  In the likelihood context terraces only arise when using partitioned likelihood models that assume "unlinked" branch length parameters across loci, i.e. when independent branch lengths are estimated for each branch for each locus (aka partition). Terraces can also occur in species tree inference based on gene trees. See "Background" for more information.
+====What are terraces?====
+A phylogenetic terrace is a sometimes very large set of phylogenetic trees that have identical scores with respect to a data set according to some criterion like parsimony or likelihood. These can occur for many reasons, but the one that we consider here has entirely to do with patterns of missing data. In a multilocus sequence alignment, for example, we can describe the pattern of data presence/absence by a taxon coverage matrix, and the structure of this matrix determines many properties of terraces.  In the likelihood context terraces only arise when using partitioned likelihood models that assume "unlinked" branch length parameters across loci, i.e. when independent branch lengths are estimated for each branch for each locus (aka partition). Terraces can also occur in species tree inference based on gene trees. See "Background" for more information.
 
 ====Input files and formats====
 
