@@ -13,7 +13,9 @@ Terraces can occur whenever phylogenetic trees are constructed from multiple ''b
 
 1. For a given block of characters, suppose data are missing for the entire block for exactly ''n'' taxa. Let the tree ''T*'' be the tree ''T'' with these ''n'' taxa removed. Then the score, ''S(B,T)'' must be the same as ''S(B,T*)''.
 
-2. The total score across all ''m'' blocks of characters must be the sum of individual scores for each block (i.e., linear), ''S(B,T)=S(B_1,T)+S(B_2,T)+...+S(B_m,T),''.
+2. The total score across all ''m'' blocks of characters, ''B_i'', must be the sum of individual scores for each block (i.e., linear), ''S(B,T)=S(B_1,T)+S(B_2,T)+...+S(B_m,T),''.
+
+For maximum parsimony, condition 1 and 2 are true even if blocks are just individual characters. For maximum likelihood, much depends on the model of evolution and how it is set up within and between blocks.
 
 ====Prevalence of terraces==== 
 Terraces are not found in all large-scale data sets, but they are characteristic of phylodiversity studies aimed at maximizing the number of taxa (Dobrin et al. 2018). Terrace size can scale exponentially with the number of taxa and can thus be huge in large studies. The optimal tree reported in one study of 7,000 bird taxa is on a terrace with 10^388 other trees. Generally, the sampling properties of multilocus data sets predict the scale of their terraces: Figure 3 in Dobrin et al. (2018) shows the observed correlation between percentage of missing taxon samples and terrace size, and Figure 4 shows how a sampling adequacy measure (a function of missing data percentage and taxon number) roughly predicts whether the terrace found in a data set will be large or small.
