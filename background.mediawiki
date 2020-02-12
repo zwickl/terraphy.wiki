@@ -11,7 +11,7 @@ Although many factors can interact with patterns of missing data to affect tree 
 ===Conditions leading to terraces===
 Terraces can occur whenever phylogenetic trees are constructed from multiple ''blocks'' of characters by optimizing a ''score'' associated with each block and a candidate tree, ''T''. A block, ''B'', might be just a single character, or it could be all the characters for an entire locus, etc. Suppose there are ''N'' taxa for tree ''T''. Two properties together are sufficient for terraces to occur (Steel 2016):
 
-1. :For a given block of characters, suppose data are missing for the entire block for exactly ''n'' taxa. Let the tree ''T*'' be the tree ''T'' with these ''n'' taxa removed. Then the score, ''S(B,T)'' must be the same as ''S(B,T*)''.
+1. For a given block of characters, suppose data are missing for the entire block for exactly ''n'' taxa. Let the tree ''T*'' be the tree ''T'' with these ''n'' taxa removed. Then the score, ''S(B,T)'' must be the same as ''S(B,T*)''.
 
 2. The total score across all ''m'' blocks of characters, ''B_i'', must be the sum of individual scores for each block (i.e., linear), ''S(B,T)=S(B_1,T)+S(B_2,T)+...+S(B_m,T),''.
 
