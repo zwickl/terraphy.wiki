@@ -4,7 +4,7 @@ Various analyses and utilities related to phylogenetic terraces
 
 ====What are terraces?====
 A phylogenetic terrace is a sometimes very large set of phylogenetic trees that have identical scores with respect to a some data set according to a criterion like parsimony or likelihood. These can occur for many reasons, but the one that we consider here has entirely to do with patterns of missing data. In a multilocus sequence alignment, for example, we can describe the pattern of data presence/absence by a taxon coverage matrix, and the structure of this matrix determines many properties of terraces.  Terrace properties have been most fully explored for maximum parsimony and maximum likelihood optimality scores on sequence data sets. However, terraces can also occur in species tree inference based on gene trees (rather than the underlying sequence data). See "Background" for more information.
-
+[[images/Terraces.jpg]]
 ====Why should I care?====
 
 Large terraces can impede searches for optimal trees, bias estimates of confidence in resulting phylogenies, and alter inferences about ancestral states or other comparative analyses (because of incorrect assessment of the true tree diversity). See "Background". 
