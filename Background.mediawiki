@@ -32,6 +32,10 @@ Less is known about how and if terraces extend to model-based species tree infer
 
 ====Polytomies in the parent tree====
 
+Our implementations assume that the input parent tree is a binary rooted tree. The algorithm we implemented to count the number of parent trees on a terrace, for example, assumes this is true. Using our code, one could implement two approaches to study terraces for a non-binary parent tree. Suppose we have a non-binary parent tree, ''T0'', then we could (i) infer the terrace for each possible binary resolution of ''T0'', and then combine these terraces---call this set of trees ''U(T0)''; or alternatively, we could (ii) generate the subtrees of ''T0'' using our code (which in fact, finds their rooted triplets), and then infer the terrace from that (some of these subtrees would be non-binary and therefore would have a smaller set of rooted triplets than if they were binary)---call this terrace ''Terr(T0)''.
+
+We have derived one mathematical property relating these two collections of trees. It would be convenient if they were equal, but they are not. In fact ''U(T0)'' is a subset of ''Terr(T0)'', and there are examples in which ''Terr(T0)'' contains trees that are not in ''U(T0)''.
+
 ====Prevalence of terraces==== 
 Terraces are not found in all large-scale data sets, but they are characteristic of phylodiversity studies aimed at maximizing the number of taxa (Dobrin et al. 2018). Terrace size can scale exponentially with the number of taxa and can thus be huge in large studies. The optimal tree reported in one study of 7,000 bird taxa is on a terrace with 10^388 other trees. Generally, the sampling properties of multilocus data sets predict the scale of their terraces: Figure 3 in Dobrin et al. (2018) shows the observed correlation between percentage of missing taxon samples and terrace size, and Figure 4 shows how a sampling adequacy measure (a function of missing data percentage and taxon number) roughly predicts whether the terrace found in a data set will be large or small.
 
@@ -61,6 +65,8 @@ Sanderson M.J., McMahon M.M., Steel M. 2010. Phylogenomics with incomplete taxon
 Sanderson M.J., McMahon M.M., Steel M. 2011. Terraces in phylogenetic tree space. Science 333:448-450.
 
 Sanderson, M. J., M. M. McMahon, A. Stamatakis, D. Zwickl and M. Steel. 2015. Impacts of terraces on phylogenetic inference. Syst. Biol. 64:709-726.
+
+Semple C. 2003. Reconstructing minimal rooted trees. Discrete Applied Mathematics, 127:489-503.
 
 Steel M. 2016. Phylogeny: discrete and random processes in evolution. SIAM, Philadelphia, USA. 
 
